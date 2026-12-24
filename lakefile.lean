@@ -10,4 +10,4 @@ require mathlib from git
 
 @[default_target]
 lean_lib Solution where
-  roots := #[`Solution, `Challenge]
+  roots := #[`AltRows, `ArbitraryCutoff, `CatalanRows, `Challenge, `CoreBallot, `Counts, `DelayGlobal, `DelayLocal, `DelayPattern, `DelayRestrict, `DelayStrict, `DelayWindow, `DyckSets, `EqualWidthAnswer, `ExactEqualWidth, `Examples, `FiberBounds, `FiberCount, `FiberOrder, `FixedOrder, `GapBallot, `GapCore, `GapEndpoints, `GapEquiv, `GapInverse, `GapRestore, `LiftKeys, `LiftRank, `LiftRetract, `LiftValid, `OrderKey, `Orders, `Pack, `PeerLift, `PeerPattern, `PeerRestrict, `PeerRetract, `PeerRigid, `PeerRows, `PeerWindow, `RestrictUnique, `Solution]
