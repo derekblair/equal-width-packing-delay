@@ -6,15 +6,15 @@ public section
 
 namespace CoverCutoff
 
-def Descending (f : ℕ→ℕ) (a n : ℕ) :=
+@[expose] def Descending (f : ℕ→ℕ) (a n : ℕ) :=
   ∀ i : ℕ, a ≤ i → i + 1 < a + n → f (i + 1) < f i
 
-def PeerLocal (r : ℕ→ℕ) (h t : ℕ) : Prop :=
+@[expose] def PeerLocal (r : ℕ→ℕ) (h t : ℕ) : Prop :=
   Descending (localB r) t h ∧ Ascending (localC r) t h ∧
   Ascending (localA r) t (h+1) ∧ localB r t<localC r t ∧
   localC r (t+h-1)<localA r t
 
-def PeerGlobal (r : ℕ→ℕ) (h j : ℕ) : Prop :=
+@[expose] def PeerGlobal (r : ℕ→ℕ) (h j : ℕ) : Prop :=
   Descending (localB r) 0 (h+j-1) ∧ Ascending (localC r) 0 (h+j-1) ∧
   Ascending (localA r) 0 (h+j) ∧ localB r 0<localC r 0 ∧
   ∀ t, t<j → localC r (t+h-1)<localA r t
@@ -49,7 +49,7 @@ lemma gl_peers {r : ℕ→ℕ} {h j : ℕ} (hh : 2≤h) (hj : 1≤j) :
       · exact (asc_lt C (i:=0) (j:=t) (by omega) (by omega) (by omega)).le
     exact hb.trans_lt (H.trans_le hc)
 
-def peerInv (h u : ℕ) : ℕ :=
+@[expose] def peerInv (h u : ℕ) : ℕ :=
     if u<h then posB (h-1-u)
     else if u<2*h then posC (u-h)
     else posA (u-2*h)

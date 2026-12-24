@@ -7,7 +7,7 @@ public section
 
 namespace CoverCutoff
 
-def lexKey {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool)
+@[expose] def lexKey {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool)
     (v : Fin (BigN h j)) : ℕ ×ₗ ℕ :=
   toLex (bigKey (h:=h) p flip v.val,v.val)
 
@@ -15,7 +15,7 @@ lemma lexKey_inj {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool) :
     Function.Injective (lexKey (h:=h) p flip) :=
   fun _ _ h => Fin.ext (congrArg (fun x => (ofLex x).2) h)
 
-noncomputable def liftRanks {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool) :
+@[expose] noncomputable def liftRanks {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool) :
     Equiv.Perm (Fin (BigN h j)) :=
   rankKey (lexKey p flip) (lexKey_inj p flip)
 

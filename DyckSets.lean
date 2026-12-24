@@ -11,13 +11,13 @@ public section
 namespace FussCover
 open DyckStep
 
-def prefixCard {n : ℕ} (S : Finset (Fin n)) (q : ℕ) : ℕ :=
+@[expose] def prefixCard {n : ℕ} (S : Finset (Fin n)) (q : ℕ) : ℕ :=
     (S.filter fun i => i.val<q).card
 
-def BallotSet (j : ℕ) :=
+@[expose] def BallotSet (j : ℕ) :=
     {S : Finset (Fin (2*j)) // S.card=j ∧ ∀ q : ℕ, prefixCard Sᶜ q ≤ prefixCard S q}
 
-def steps {n : ℕ} (S : Finset (Fin n)) (i : Fin n) : DyckStep := if i ∈ S then U else D
+@[expose] def steps {n : ℕ} (S : Finset (Fin n)) (i : Fin n) : DyckStep := if i ∈ S then U else D
 
 lemma count_ofFn {α : Type} [DecidableEq α] {n : ℕ} (a : α) (v : Fin n → α) :
     (List.ofFn v).count a = (Finset.univ.filter (fun i => v i=a)).card := by
@@ -69,7 +69,7 @@ lemma prefix_full {n : ℕ} (S : Finset (Fin n)) : prefixCard S n=S.card := by
 lemma comp_card {j : ℕ} (S : Finset (Fin (2*j))) (e : S.card=j) : (Sᶜ : Finset _).card=j := by
   rw [Finset.card_compl,e,Fintype.card_fin]; omega
 
-def toDyck {j : ℕ} (S : BallotSet j) : {d : DyckWord // d.semilength=j} := by
+@[expose] def toDyck {j : ℕ} (S : BallotSet j) : {d : DyckWord // d.semilength=j} := by
   let T := S.val
   have c := S.property.1
   have B := S.property.2
@@ -82,7 +82,7 @@ def toDyck {j : ℕ} (S : BallotSet j) : {d : DyckWord // d.semilength=j} := by
   let d : DyckWord := ⟨List.ofFn (steps T),u.trans v.symm,fun q => by rw [u_count,d_count]; exact B q⟩
   exact ⟨d,u⟩
 
-def fromDyck {j : ℕ} (d : {w : DyckWord // w.semilength=j}) : BallotSet j := by
+@[expose] def fromDyck {j : ℕ} (d : {w : DyckWord // w.semilength=j}) : BallotSet j := by
   have len : d.1.toList.length=2*j := (DyckWord.two_mul_semilength_eq_length (p:=d.1)).symm.trans (congrArg (2*·) d.2)
   let v : Fin (2*j) → DyckStep := fun i => d.1.toList.get (Fin.cast len.symm i)
   have L : List.ofFn v=d.1.toList := by

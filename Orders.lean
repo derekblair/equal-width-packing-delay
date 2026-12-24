@@ -11,17 +11,17 @@ namespace CoverCutoff
 variable {α : Type} [DecidableEq α]
 
 /-- An edge is required to go from an earlier to a later vertex. -/
-def Good (edge : α→α→Bool) (p : List α) : Prop :=
+@[expose] def Good (edge : α→α→Bool) (p : List α) : Prop :=
   p.Pairwise (fun a b => edge b a = false)
 
 lemma good_cons (edge : α→α→Bool) (x : α) (p : List α) :
     Good edge (x::p) ↔ Good edge p ∧ ∀ y∈p, edge y x = false := by
   simp [Good,and_comm]
 
-def minimal (edge : α→α→Bool) (left : List α) (x : α) : Bool :=
+@[expose] def minimal (edge : α→α→Bool) (left : List α) (x : α) : Bool :=
   (left.erase x).all (fun y => !(edge y x))
 
-def search (edge : α→α→Bool) : ℕ → List α → List (List α)
+@[expose] def search (edge : α→α→Bool) : ℕ → List α → List (List α)
   | 0, left => if left.isEmpty then [[]] else []
   | fuel+1, left =>
     (left.filter (minimal edge left)).flatMap fun x =>

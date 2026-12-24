@@ -6,10 +6,10 @@ public section
 
 namespace CoverCutoff
 
-def fastEdge {n : ℕ} (preds : List (List ℕ)) (a b : Fin n) : Bool :=
+@[expose] def fastEdge {n : ℕ} (preds : List (List ℕ)) (a b : Fin n) : Bool :=
   (preds[b.val]?.getD []).contains a.val
 
-def checkPairs {n : ℕ} (p : Fin n→Fin n→Bool) : Bool :=
+@[expose] def checkPairs {n : ℕ} (p : Fin n→Fin n→Bool) : Bool :=
   (List.finRange n).all fun a => (List.finRange n).all (p a)
 
 lemma checkPairs_true {n : ℕ} {p : Fin n→Fin n→Bool} (h : checkPairs p = true) (a b : Fin n) :
@@ -17,13 +17,13 @@ lemma checkPairs_true {n : ℕ} {p : Fin n→Fin n→Bool} (h : checkPairs p = t
   have h1 := List.all_eq_true.mp h a (List.mem_finRange a)
   exact List.all_eq_true.mp h1 b (List.mem_finRange b)
 
-def patternA : Equiv.Perm (Fin 4) where
+@[expose] def patternA : Equiv.Perm (Fin 4) where
   toFun := ![0, 2, 1, 3]
   invFun := ![0, 2, 1, 3]
   left_inv := by intro i; fin_cases i <;> decide
   right_inv := by intro i; fin_cases i <;> decide
 
-def predsA1 : List (List ℕ) := [[], [2], [0], [1]]
+@[expose] def predsA1 : List (List ℕ) := [[], [2], [0], [1]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -43,7 +43,7 @@ lemma numA1 : packCount patternA 2 1 = 1 := by
   rw [show edges patternA.symm 2 1 = fastEdge predsA1 by funext a b; exact edgeA1 a b]
   exact execA1
 
-def predsA2 : List (List ℕ) := [[], [2], [0], [1, 4], [2], [3]]
+@[expose] def predsA2 : List (List ℕ) := [[], [2], [0], [1, 4], [2], [3]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -63,7 +63,7 @@ lemma numA2 : packCount patternA 2 2 = 2 := by
   rw [show edges patternA.symm 2 2 = fastEdge predsA2 by funext a b; exact edgeA2 a b]
   exact execA2
 
-def predsA3 : List (List ℕ) := [[], [2], [0], [1, 4], [2], [3, 6], [4], [5]]
+@[expose] def predsA3 : List (List ℕ) := [[], [2], [0], [1, 4], [2], [3, 6], [4], [5]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -83,7 +83,7 @@ lemma numA3 : packCount patternA 2 3 = 5 := by
   rw [show edges patternA.symm 2 3 = fastEdge predsA3 by funext a b; exact edgeA3 a b]
   exact execA3
 
-def predsA4 : List (List ℕ) := [[], [2], [0], [1, 4], [2], [3, 6], [4], [5, 8], [6], [7]]
+@[expose] def predsA4 : List (List ℕ) := [[], [2], [0], [1, 4], [2], [3, 6], [4], [5, 8], [6], [7]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -103,7 +103,7 @@ lemma numA4 : packCount patternA 2 4 = 14 := by
   rw [show edges patternA.symm 2 4 = fastEdge predsA4 by funext a b; exact edgeA4 a b]
   exact execA4
 
-def predsA5 : List (List ℕ) := [[], [2], [0], [1, 4], [2], [3, 6], [4], [5, 8], [6], [7, 10], [8], [9]]
+@[expose] def predsA5 : List (List ℕ) := [[], [2], [0], [1, 4], [2], [3, 6], [4], [5, 8], [6], [7, 10], [8], [9]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -123,7 +123,7 @@ lemma numA5 : packCount patternA 2 5 = 42 := by
   rw [show edges patternA.symm 2 5 = fastEdge predsA5 by funext a b; exact edgeA5 a b]
   exact execA5
 
-def predsA6 : List (List ℕ) := [[], [2], [0], [1, 4], [2], [3, 6], [4], [5, 8], [6], [7, 10], [8], [9, 12], [10], [11]]
+@[expose] def predsA6 : List (List ℕ) := [[], [2], [0], [1, 4], [2], [3, 6], [4], [5, 8], [6], [7, 10], [8], [9, 12], [10], [11]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -143,13 +143,13 @@ lemma numA6 : packCount patternA 2 6 = 132 := by
   rw [show edges patternA.symm 2 6 = fastEdge predsA6 by funext a b; exact edgeA6 a b]
   exact execA6
 
-def patternB : Equiv.Perm (Fin 16) where
+@[expose] def patternB : Equiv.Perm (Fin 16) where
   toFun := ![4, 0, 11, 6, 1, 12, 7, 2, 13, 8, 3, 14, 9, 5, 15, 10]
   invFun := ![1, 4, 7, 10, 0, 13, 3, 6, 9, 12, 15, 2, 5, 8, 11, 14]
   left_inv := by intro i; fin_cases i <;> decide
   right_inv := by intro i; fin_cases i <;> decide
 
-def predsB1 : List (List ℕ) := [[10], [], [15], [13], [1], [2], [3], [4], [5], [6], [7], [8], [9], [0], [11], [12]]
+@[expose] def predsB1 : List (List ℕ) := [[10], [], [15], [13], [1], [2], [3], [4], [5], [6], [7], [8], [9], [0], [11], [12]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -169,7 +169,7 @@ lemma numB1 : packCount patternB 3 1 = 1 := by
   rw [show edges patternB.symm 3 1 = fastEdge predsB1 by funext a b; exact edgeB1 a b]
   exact execB1
 
-def predsB2 : List (List ℕ) := [[10], [], [15], [13], [1], [2, 18], [3, 16], [4], [5], [6], [7], [8], [9], [0, 10], [11], [12], [3], [14], [15]]
+@[expose] def predsB2 : List (List ℕ) := [[10], [], [15], [13], [1], [2, 18], [3, 16], [4], [5], [6], [7], [8], [9], [0, 10], [11], [12], [3], [14], [15]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -189,7 +189,7 @@ lemma numB2 : packCount patternB 3 2 = 2 := by
   rw [show edges patternB.symm 3 2 = fastEdge predsB2 by funext a b; exact edgeB2 a b]
   exact execB2
 
-def predsB3 : List (List ℕ) := [[10], [], [15], [13], [1], [2, 18], [3, 16], [4], [5, 21], [6, 19], [7], [8], [9], [0, 10], [11], [12], [3, 13], [14], [15], [6], [17], [18]]
+@[expose] def predsB3 : List (List ℕ) := [[10], [], [15], [13], [1], [2, 18], [3, 16], [4], [5, 21], [6, 19], [7], [8], [9], [0, 10], [11], [12], [3, 13], [14], [15], [6], [17], [18]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -209,7 +209,7 @@ lemma numB3 : packCount patternB 3 3 = 5 := by
   rw [show edges patternB.symm 3 3 = fastEdge predsB3 by funext a b; exact edgeB3 a b]
   exact execB3
 
-def predsB4 : List (List ℕ) := [[10], [], [15], [13], [1], [2, 18], [3, 16], [4], [5, 21], [6, 19], [7], [8, 24], [9, 22], [0, 10], [11], [12], [3, 13], [14], [15], [6, 16], [17], [18], [9], [20], [21]]
+@[expose] def predsB4 : List (List ℕ) := [[10], [], [15], [13], [1], [2, 18], [3, 16], [4], [5, 21], [6, 19], [7], [8, 24], [9, 22], [0, 10], [11], [12], [3, 13], [14], [15], [6, 16], [17], [18], [9], [20], [21]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -229,7 +229,7 @@ lemma numB4 : packCount patternB 3 4 = 14 := by
   rw [show edges patternB.symm 3 4 = fastEdge predsB4 by funext a b; exact edgeB4 a b]
   exact execB4
 
-def predsB5 : List (List ℕ) := [[10], [], [15], [13], [1], [2, 18], [3, 16], [4], [5, 21], [6, 19], [7], [8, 24], [9, 22], [0, 10], [11, 27], [12, 25], [3, 13], [14], [15], [6, 16], [17], [18], [9, 19], [20], [21], [12], [23], [24]]
+@[expose] def predsB5 : List (List ℕ) := [[10], [], [15], [13], [1], [2, 18], [3, 16], [4], [5, 21], [6, 19], [7], [8, 24], [9, 22], [0, 10], [11, 27], [12, 25], [3, 13], [14], [15], [6, 16], [17], [18], [9, 19], [20], [21], [12], [23], [24]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -249,7 +249,7 @@ lemma numB5 : packCount patternB 3 5 = 42 := by
   rw [show edges patternB.symm 3 5 = fastEdge predsB5 by funext a b; exact edgeB5 a b]
   exact execB5
 
-def predsB6 : List (List ℕ) := [[10], [], [15], [13], [1], [2, 18], [3, 16], [4], [5, 21], [6, 19], [7], [8, 24], [9, 22], [0, 10], [11, 27], [12, 25], [3, 13], [14, 30], [15, 28], [6, 16], [17], [18], [9, 19], [20], [21], [12, 22], [23], [24], [15], [26], [27]]
+@[expose] def predsB6 : List (List ℕ) := [[10], [], [15], [13], [1], [2, 18], [3, 16], [4], [5, 21], [6, 19], [7], [8, 24], [9, 22], [0, 10], [11, 27], [12, 25], [3, 13], [14, 30], [15, 28], [6, 16], [17], [18], [9, 19], [20], [21], [12, 22], [23], [24], [15], [26], [27]]
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 20000 in
@@ -269,12 +269,12 @@ lemma numB6 : packCount patternB 3 6 = 174 := by
   rw [show edges patternB.symm 3 6 = fastEdge predsB6 by funext a b; exact edgeB6 a b]
   exact execB6
 
-def Admissible {k : ℕ} (p : Equiv.Perm (Fin k)) (d : ℕ) : Prop :=
+@[expose] def Admissible {k : ℕ} (p : Equiv.Perm (Fin k)) (d : ℕ) : Prop :=
   ∀ a b : Fin (k-d),
     p (Fin.castLE (Nat.sub_le _ _) a) < p (Fin.castLE (Nat.sub_le _ _) b) ↔
     p ⟨d+a.val,by have := a.isLt; omega⟩ < p ⟨d+b.val,by have := b.isLt; omega⟩
 
-def admissibleCheck {k : ℕ} (p : Equiv.Perm (Fin k)) (d : ℕ) : Bool :=
+@[expose] def admissibleCheck {k : ℕ} (p : Equiv.Perm (Fin k)) (d : ℕ) : Bool :=
   checkPairs fun a b : Fin (k-d) =>
     decide (p (Fin.castLE (Nat.sub_le _ _) a) < p (Fin.castLE (Nat.sub_le _ _) b)) ==
     decide (p ⟨d+a.val,by have := a.isLt; omega⟩ < p ⟨d+b.val,by have := b.isLt; omega⟩)
@@ -294,7 +294,7 @@ lemma admissibleB : Admissible patternB 3 :=
 
 /-- The paper's cutoff assertion across pattern/overlap choices. Counts
     for five positive occurrence numbers are hypothesized to determine all. -/
-def FiveCutoff : Prop :=
+@[expose] def FiveCutoff : Prop :=
   ∀ {k l : ℕ} (p : Equiv.Perm (Fin k)) (q : Equiv.Perm (Fin l))
     (d e : ℕ), 2≤d → d<k → 2≤e → e<l →
     Admissible p d → Admissible q e →

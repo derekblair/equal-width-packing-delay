@@ -6,7 +6,7 @@ public section
 
 namespace CoverCutoff
 
-def FitsNat {α : Type} [LT α] (r : ℕ→α) (h t : ℕ) : Prop :=
+@[expose] def FitsNat {α : Type} [LT α] (r : ℕ→α) (h t : ℕ) : Prop :=
   ∀ x y : ℕ, x < 3*h+1 → y < 3*h+1 →
     (r (3*t+x) < r (3*t+y) ↔ familyRank h x < familyRank h y)
 

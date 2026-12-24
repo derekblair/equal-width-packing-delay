@@ -8,7 +8,7 @@ namespace CoverCutoff
 
 /-- Same width and step as delayed; the middle positions run in reverse
 and form a forced initial chain in every packing. -/
-def peerRank (h pos : ℕ) : ℕ :=
+@[expose] def peerRank (h pos : ℕ) : ℕ :=
   let q := pos/3
   match pos%3 with
   | 0 => 2*h+q
@@ -28,7 +28,7 @@ lemma peerRank_inj {h x y : ℕ} (hh : 0<h)
   rcases hx' with ax|ax|ax <;> rcases hy' with ay|ay|ay <;>
     simp only [peerRank,ax,ay] at he <;> omega
 
-noncomputable def equalWidthPeer (h : ℕ) (hh : 0<h) : Equiv.Perm (Fin (3*h+1)) :=
+@[expose] noncomputable def equalWidthPeer (h : ℕ) (hh : 0<h) : Equiv.Perm (Fin (3*h+1)) :=
   Equiv.ofBijective (fun x => ⟨peerRank h x.val,peerRank_lt hh x.isLt⟩)
     ((Finite.injective_iff_bijective).mp (fun x y e => Fin.ext
       (peerRank_inj hh x.isLt y.isLt (congrArg Fin.val e))))

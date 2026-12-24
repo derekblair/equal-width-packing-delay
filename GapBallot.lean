@@ -8,8 +8,8 @@ open Finset FussCover
 
 variable {h : ℕ} (hh : 2≤h) (p : GapPack h)
 
-def gapUp : Finset (Fin (2*h)) := univ.image (coreUp hh p)
-def gapDown : Finset (Fin (2*h)) := univ.image (coreDown hh p)
+@[expose] def gapUp : Finset (Fin (2*h)) := univ.image (coreUp hh p)
+@[expose] def gapDown : Finset (Fin (2*h)) := univ.image (coreDown hh p)
 
 lemma gapUp_card : (gapUp hh p).card=h := by
   unfold gapUp
@@ -44,7 +44,7 @@ lemma gapDown_order :
   ext x
   simp [gapDown,Set.mem_range]
 
-def gapToBallot : BallotSet h :=
+@[expose] def gapToBallot : BallotSet h :=
   ⟨gapUp hh p, gapUp_card hh p, by
     apply (ballot_iff_orders _ (gapUp_card hh p)).2
     intro i

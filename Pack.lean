@@ -7,21 +7,21 @@ public section
 
 namespace CoverCutoff
 
-def nVerts (k step j : ℕ) : ℕ := k+(j-1)*step
+@[expose] def nVerts (k step j : ℕ) : ℕ := k+(j-1)*step
 
-def window {k step j : ℕ} (t : Fin j) (i : Fin k) : Fin (nVerts k step j) :=
+@[expose] def window {k step j : ℕ} (t : Fin j) (i : Fin k) : Fin (nVerts k step j) :=
   ⟨t.val*step+i.val,by
     have ht : t.val≤j-1 := by omega
     have hm := Nat.mul_le_mul_right step ht
     unfold nVerts
     omega⟩
 
-def Packs {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ)
+@[expose] def Packs {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ)
     (r : Equiv.Perm (Fin (nVerts k step j))) : Prop :=
   ∀ t : Fin j, ∀ a b : Fin k, (r (window t a)<r (window t b) ↔ p a<p b)
 
 /-- Each edge is an immediate comparison in the inverse pattern order. -/
-def edges {k : ℕ} (inv : Fin (k+1)→Fin (k+1)) (step j : ℕ)
+@[expose] def edges {k : ℕ} (inv : Fin (k+1)→Fin (k+1)) (step j : ℕ)
     (a b : Fin (nVerts (k+1) step j)) : Bool :=
   (List.finRange j).any fun t =>
     (List.finRange k).any fun i =>
@@ -61,7 +61,7 @@ lemma packs_rankOK {k : ℕ} (p : Equiv.Perm (Fin (k+1))) (step j : ℕ)
       exact (edges_iff p.symm step j _ _).mpr ⟨t,i,rfl,rfl⟩)
     simpa only [f,Equiv.symm_apply_apply] using (hf.lt_iff_lt (a:=p a) (b:=p b))
 
-noncomputable def packCount {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ) : ℕ :=
+@[expose] noncomputable def packCount {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ) : ℕ :=
   Nat.card {r : Equiv.Perm (Fin (nVerts k step j)) // Packs p step j r}
 
 theorem pack_count_exec {k : ℕ} (p : Equiv.Perm (Fin (k+1))) (step j : ℕ) :

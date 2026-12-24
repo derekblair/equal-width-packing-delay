@@ -9,7 +9,7 @@ namespace CoverCutoff
 
 open Finset
 
-def keySet {n : ℕ} {α : Type} [LinearOrder α] (key : Fin n→α) : Finset α :=
+@[expose] def keySet {n : ℕ} {α : Type} [LinearOrder α] (key : Fin n→α) : Finset α :=
   Finset.univ.image key
 
 lemma keyCard {n : ℕ} {α : Type} [LinearOrder α] (key : Fin n→α)
@@ -18,7 +18,7 @@ lemma keyCard {n : ℕ} {α : Type} [LinearOrder α] (key : Fin n→α)
   rw [Finset.card_image_of_injective _ hinj]
   simp
 
-noncomputable def keyToSet {n : ℕ} {α : Type} [LinearOrder α]
+@[expose] noncomputable def keyToSet {n : ℕ} {α : Type} [LinearOrder α]
     (key : Fin n→α) (hinj : Function.Injective key) : Fin n ≃ keySet key :=
   Equiv.ofBijective (fun i => ⟨key i,Finset.mem_image.mpr ⟨i,Finset.mem_univ _,rfl⟩⟩) (by
     constructor
@@ -29,7 +29,7 @@ noncomputable def keyToSet {n : ℕ} {α : Type} [LinearOrder α]
       exact ⟨i,rfl⟩)
 
 /-- The unique ordinal ranks induced by injective comparison keys. -/
-noncomputable def rankKey {n : ℕ} {α : Type} [LinearOrder α]
+@[expose] noncomputable def rankKey {n : ℕ} {α : Type} [LinearOrder α]
     (key : Fin n → α) (hinj : Function.Injective key) : Equiv.Perm (Fin n) :=
   (keyToSet key hinj).trans ((keySet key).orderIsoOfFin (keyCard key hinj)).symm.toEquiv
 

@@ -6,30 +6,30 @@ public section
 
 namespace CoverCutoff
 
-def liftBase (h j : ℕ) := 3*(h+j)+3
-def mainU {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (i : ℕ) :=
+@[expose] def liftBase (h j : ℕ) := 3*(h+j)+3
+@[expose] def mainU {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (i : ℕ) :=
   3*(liftBase h j + smallU (readRank p) i)
-def mainV {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (i : ℕ) :=
+@[expose] def mainV {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (i : ℕ) :=
   3*(liftBase h j + smallV (readRank p) i)
 
-def keyA {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (i : ℕ) :=
+@[expose] def keyA {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (i : ℕ) :=
   if i<h-1 then h+2*i else mainU h p (i-(h-1))
 
-def keyC {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (i : ℕ) :=
+@[expose] def keyC {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (i : ℕ) :=
   if i≤j then mainV h p i else 3*(liftBase h j + SmallN j)+i
 
 /-- Place each middle marker immediately before its right A neighbour.
     If `flip` is enabled and the marked index is h, put it just after its
     left A neighbour instead. -/
-def betweenKey {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool) (i : ℕ) :=
+@[expose] def betweenKey {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool) (i : ℕ) :=
   if i+1<h-1 then h+2*i+1
   else if flip && i==h then mainU h p 1 + 1
   else mainU h p (i+1-(h-1))-1
 
-def keyB {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool) (i : ℕ) :=
+@[expose] def keyB {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool) (i : ℕ) :=
   if i<h-1 then i else betweenKey h p flip (i-(h-1))
 
-def bigKey {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool) (v : ℕ) : ℕ :=
+@[expose] def bigKey {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool) (v : ℕ) : ℕ :=
   match v%3 with
   | 0 => keyA h p (v/3)
   | 1 => keyB h p flip (v/3)

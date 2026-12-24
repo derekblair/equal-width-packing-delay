@@ -7,13 +7,13 @@ public section
 
 namespace CoverCutoff
 
-abbrev SmallN (j : ℕ) := nVerts 4 2 j
-abbrev BigN (h j : ℕ) := nVerts (3*h+1) 3 j
+@[expose] abbrev SmallN (j : ℕ) := nVerts 4 2 j
+@[expose] abbrev BigN (h j : ℕ) := nVerts (3*h+1) 3 j
 
 lemma smallSize {j : ℕ} (hj : 1≤j) : SmallN j=2*(j+1) := by unfold SmallN nVerts; omega
 lemma bigSize {h j : ℕ} (hj : 1≤j) : BigN h j=3*(h+j)-2 := by unfold BigN nVerts; omega
 
-def keptIndex (h i : ℕ) : ℕ :=
+@[expose] def keptIndex (h i : ℕ) : ℕ :=
   if i%2=0 then posA (h-1+i/2) else posC (i/2)
 
 lemma kept_U (h i : ℕ) : keptIndex h (uPos i)=posA (h-1+i) := by
@@ -24,7 +24,7 @@ lemma kept_V (h i : ℕ) : keptIndex h (vPos i)=posC i := by
   unfold keptIndex vPos
   rw [if_neg (by omega),show (2*i+1)/2=i by omega]
 
-def embedSmall (h j : ℕ) (hh : 2≤h) (hj : 1≤j) (i : Fin (SmallN j)) : Fin (BigN h j) :=
+@[expose] def embedSmall (h j : ℕ) (hh : 2≤h) (hj : 1≤j) (i : Fin (SmallN j)) : Fin (BigN h j) :=
   ⟨keptIndex h i.val,by
     let v := i.val
     have hi : v < SmallN j := i.isLt
@@ -42,7 +42,7 @@ lemma embedSmall_inj (h j : ℕ) (hh : 2≤h) (hj : 1≤j) :
   unfold keptIndex posA posC at heq
   split_ifs at heq <;> omega
 
-noncomputable def restrictSmall (h j : ℕ) (hh : 2≤h) (hj : 1≤j)
+@[expose] noncomputable def restrictSmall (h j : ℕ) (hh : 2≤h) (hj : 1≤j)
     (p : Equiv.Perm (Fin (BigN h j))) : Equiv.Perm (Fin (SmallN j)) :=
   rankKey (fun a => p (embedSmall h j hh hj a)) (p.injective.comp (embedSmall_inj h j hh hj))
 

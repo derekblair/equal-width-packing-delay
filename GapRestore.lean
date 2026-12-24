@@ -8,7 +8,7 @@ namespace CoverCutoff
 open Finset FussCover
 variable {h : ℕ} (S : BallotSet h)
 
-def restoreRank (v : ℕ) : ℕ :=
+@[expose] def restoreRank (v : ℕ) : ℕ :=
   if v%2=0 then restoreU S (v/2) else restoreV S (v/2)
 @[simp] lemma restoreRank_U (i : ℕ) : restoreRank S (uPos i)=restoreU S i := by
   unfold restoreRank uPos
@@ -25,7 +25,7 @@ lemma restoreRank_lt (i : Fin (SmallN (h+1))) : restoreRank S i.val < SmallN (h+
   · exact (restoreU_lt S _ (by omega)).trans_le (by omega)
   · exact (restoreV_lt S _ (by omega)).trans_le (by omega)
 
-def restoreFn (i : Fin (SmallN (h+1))) : Fin (SmallN (h+1)) :=
+@[expose] def restoreFn (i : Fin (SmallN (h+1))) : Fin (SmallN (h+1)) :=
   ⟨restoreRank S i.val,restoreRank_lt S i⟩
 
 lemma restoreFn_inj : Function.Injective (restoreFn S) := by
@@ -52,7 +52,7 @@ lemma restoreFn_inj : Function.Injective (restoreFn S) := by
       · exact (restoreV_strict S _ _ x (by omega)).ne ep.symm
     omega
 
-noncomputable def restored : Equiv.Perm (Fin (SmallN (h+1))) :=
+@[expose] noncomputable def restored : Equiv.Perm (Fin (SmallN (h+1))) :=
   Equiv.ofBijective (restoreFn S) ⟨restoreFn_inj S,
     Finite.injective_iff_surjective.mp (restoreFn_inj S)⟩
 
@@ -84,7 +84,7 @@ lemma restored_packs : Packs patternA 2 (h+1) (restored S) := by
     rw [restoredU S (by omega),restoredV S (by omega)]
     exact restored_cross S i hi
 
-noncomputable def ballotToGap (hh : 2≤h) : GapPack h := by
+@[expose] noncomputable def ballotToGap (hh : 2≤h) : GapPack h := by
   refine ⟨⟨restored S,restored_packs S⟩,?_⟩
   change smallV (readRank (restored S)) 0 < smallU (readRank (restored S)) 2
   rw [restoredV S (by omega),restoredU S (by omega)]

@@ -8,7 +8,7 @@ public section
 namespace CoverCutoff
 
 /-- Three residue columns, with a single late B entry between the first two A entries. -/
-def familyRank (h pos : ℕ) : ℕ :=
+@[expose] def familyRank (h pos : ℕ) : ℕ :=
   let q := pos/3
   match pos%3 with
   | 0 => if q=0 then h-1 else h+q
@@ -51,7 +51,7 @@ lemma familyRank_inj {h x y : ℕ} (hh : 2≤h) (hx : x<3*h+1)
     simp only [familyRank,ha,hb] at he <;>
     first | split_ifs at he <;> omega | omega
 
-noncomputable def delayed (h : ℕ) (hh : 2≤h) : Equiv.Perm (Fin (3*h+1)) :=
+@[expose] noncomputable def delayed (h : ℕ) (hh : 2≤h) : Equiv.Perm (Fin (3*h+1)) :=
   Equiv.ofBijective (fun x => ⟨familyRank h x.val,familyRank_bound hh x.isLt⟩)
     ((Finite.injective_iff_bijective).mp (fun x y hxy => Fin.ext
       (familyRank_inj hh x.isLt y.isLt (congrArg Fin.val hxy))))

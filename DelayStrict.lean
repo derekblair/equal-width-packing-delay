@@ -5,14 +5,14 @@ public import LiftRetract
 public section
 namespace CoverCutoff
 
-def witnessKey (j v : ℕ) : ℕ :=
+@[expose] def witnessKey (j v : ℕ) : ℕ :=
   if v%2=0 then (if v/2<2 then v/2 else v/2+1)
   else if v/2=0 then 2 else j+2+v/2
 
-def witnessLex (j : ℕ) (v : Fin (SmallN j)) : ℕ ×ₗ ℕ :=
+@[expose] def witnessLex (j : ℕ) (v : Fin (SmallN j)) : ℕ ×ₗ ℕ :=
   toLex (witnessKey j v.val,v.val)
 
-noncomputable def witnessSmall (j : ℕ) : Equiv.Perm (Fin (SmallN j)) :=
+@[expose] noncomputable def witnessSmall (j : ℕ) : Equiv.Perm (Fin (SmallN j)) :=
   rankKey (witnessLex j) (fun _ _ h => Fin.ext (congrArg (fun x => (ofLex x).2) h))
 
 lemma witness_lt {j a b : ℕ} (ha:a<SmallN j) (hb:b<SmallN j)

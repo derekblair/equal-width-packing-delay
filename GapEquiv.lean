@@ -77,7 +77,7 @@ lemma recovery_left (p : GapPack h) :
     rw [I] at *
     omega
 
-noncomputable def gapEquiv : GapPack h ≃ BallotSet h :=
+@[expose] noncomputable def gapEquiv : GapPack h ≃ BallotSet h :=
   ⟨gapToBallot hh, (fun S => ballotToGap S hh), recovery_left hh, recovery_right hh⟩
 
 theorem exact_delayed_difference :

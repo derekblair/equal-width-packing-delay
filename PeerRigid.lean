@@ -86,7 +86,7 @@ lemma peerCore_late {f : ℕ→ℕ} {h j a : ℕ} (G : PeerGlobal f h j) (hh : 2
   · change localA f (i.val/2) < localA f a
     exact asc_lt G.2.2.1 (by omega) (by omega) (by omega)
 
-def PeerCmp {h j : ℕ} (small : Equiv.Perm (Fin (SmallN j))) : PeerLabel h j → PeerLabel h j → Prop
+@[expose] def PeerCmp {h j : ℕ} (small : Equiv.Perm (Fin (SmallN j))) : PeerLabel h j → PeerLabel h j → Prop
   | .reverseB a, .reverseB b => b.val<a.val
   | .reverseB _, _ => True
   | .earlyC a, .earlyC b => a.val<b.val

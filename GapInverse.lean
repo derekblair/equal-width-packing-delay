@@ -9,8 +9,8 @@ open Finset FussCover
 
 variable {h : ℕ} (S : BallotSet h)
 
-def ballotUp (i : Fin h) : Fin (2*h) := S.val.orderEmbOfFin S.prop.1 i
-def ballotDown (i : Fin h) : Fin (2*h) :=
+@[expose] def ballotUp (i : Fin h) : Fin (2*h) := S.val.orderEmbOfFin S.prop.1 i
+@[expose] def ballotDown (i : Fin h) : Fin (2*h) :=
   (S.valᶜ : Finset _).orderEmbOfFin (comp_card S.val S.prop.1) i
 
 lemma ballotUp_mem (i : Fin h) : ballotUp S i ∈ S.val := S.val.orderEmbOfFin_mem _ i
@@ -23,9 +23,9 @@ lemma ballotDown_mono : StrictMono (ballotDown S) :=
 lemma ballot_cross (i : Fin h) : ballotUp S i < ballotDown S i :=
   ((ballot_iff_orders S.val S.prop.1).mp S.prop.2) i
 
-def restoreU (i : ℕ) : ℕ :=
+@[expose] def restoreU (i : ℕ) : ℕ :=
   if low : i < 2 then i else if hi : i < h+2 then 3+(ballotUp S ⟨i-2,by omega⟩).val else 0
-def restoreV (i : ℕ) : ℕ :=
+@[expose] def restoreV (i : ℕ) : ℕ :=
   if iz : i = 0 then 2 else if hi : i < h+1 then 3+(ballotDown S ⟨i-1,by omega⟩).val else 2*h+3
 
 @[simp] lemma restoreU_zero : restoreU S 0 = 0 := by simp [restoreU]

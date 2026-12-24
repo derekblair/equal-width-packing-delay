@@ -6,7 +6,7 @@ public section
 
 namespace CoverCutoff
 
-def peerIndex (h i : ℕ) : ℕ :=
+@[expose] def peerIndex (h i : ℕ) : ℕ :=
   if i%2=0 then posC (h-2+i/2) else posA (i/2)
 
 lemma peerIndex_U (h i : ℕ) : peerIndex h (uPos i)=posC (h-2+i) := by
@@ -16,7 +16,7 @@ lemma peerIndex_V (h i : ℕ) : peerIndex h (vPos i)=posA i := by
   unfold peerIndex vPos
   rw [ite_eq_right (by omega),show (2*i+1)/2=i by omega]
 
-def peerEmbed (h j : ℕ) (_hh : 2≤h) (hj : 1≤j) (i : Fin (SmallN j)) : Fin (BigN h j) :=
+@[expose] def peerEmbed (h j : ℕ) (_hh : 2≤h) (hj : 1≤j) (i : Fin (SmallN j)) : Fin (BigN h j) :=
   ⟨peerIndex h i.val,by
     have E := i.isLt
     change i.val < SmallN j at E
@@ -33,7 +33,7 @@ lemma peerEmbed_inj (h j : ℕ) (hh : 2≤h) (hj : 1≤j) :
   unfold peerIndex posA posC at eq
   split_ifs at eq <;> omega
 
-noncomputable def peerRestrict (h j : ℕ) (hh : 2≤h) (hj : 1≤j)
+@[expose] noncomputable def peerRestrict (h j : ℕ) (hh : 2≤h) (hj : 1≤j)
     (p : Equiv.Perm (Fin (BigN h j))) : Equiv.Perm (Fin (SmallN j)) :=
   rankKey (fun a => p (peerEmbed h j hh hj a)) (p.injective.comp (peerEmbed_inj h j hh hj))
 

@@ -5,12 +5,12 @@ public import FiberBounds
 public section
 namespace CoverCutoff
 
-abbrev SmallPack (h : ℕ) := {p : Equiv.Perm (Fin (SmallN (h+1))) // Packs patternA 2 (h+1) p}
-abbrev BigPack (h : ℕ) (hh : 2≤h) :=
+@[expose] abbrev SmallPack (h : ℕ) := {p : Equiv.Perm (Fin (SmallN (h+1))) // Packs patternA 2 (h+1) p}
+@[expose] abbrev BigPack (h : ℕ) (hh : 2≤h) :=
   {p : Equiv.Perm (Fin (BigN h (h+1))) // Packs (delayed h hh) 3 (h+1) p}
-abbrev GapPack (h : ℕ) := {p : SmallPack h // FiberGap p.val}
+@[expose] abbrev GapPack (h : ℕ) := {p : SmallPack h // FiberGap p.val}
 
-noncomputable def branchLift (h : ℕ) (hh : 2≤h) : SmallPack h ⊕ GapPack h → BigPack h hh
+@[expose] noncomputable def branchLift (h : ℕ) (hh : 2≤h) : SmallPack h ⊕ GapPack h → BigPack h hh
   | .inl p => ⟨liftRanks p.val true,lift_packs hh (by omega) p.val p.prop true⟩
   | .inr p => ⟨liftRanks p.val.val false,lift_packs hh (by omega) p.val.val p.val.prop false⟩
 

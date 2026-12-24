@@ -6,7 +6,7 @@ public section
 
 namespace CoverCutoff
 
-def PeerFits (r : ℕ→ℕ) (h t : ℕ) : Prop :=
+@[expose] def PeerFits (r : ℕ→ℕ) (h t : ℕ) : Prop :=
   ∀ x y, x<3*h+1 → y<3*h+1 →
     (r (3*t+x)<r (3*t+y) ↔ peerRank h x<peerRank h y)
 

@@ -37,7 +37,7 @@ theorem arbitrary_delay {h : ℕ} (hh:2≤h) :
 
 /-- A constant uniform cutoff independent of pattern lengths, even
     restricting to admissible patterns and step at least two. -/
-def UniformCutoff (B : ℕ) : Prop :=
+@[expose] def UniformCutoff (B : ℕ) : Prop :=
   ∀ {k l : ℕ} (p : Equiv.Perm (Fin k)) (q : Equiv.Perm (Fin l))
     (d e : ℕ), 2≤d → d<k → 2≤e → e<l →
     Admissible p d → Admissible q e →

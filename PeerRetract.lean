@@ -58,7 +58,7 @@ inductive PeerLabel (h j : ℕ)
   | core (i : Fin (SmallN j))
   | lateA (i : Fin (h-1))
 
-def peerLabelPos {h j : ℕ} (hh : 2≤h) (hj : 1≤j) : PeerLabel h j → Fin (BigN h j)
+@[expose] def peerLabelPos {h j : ℕ} (hh : 2≤h) (hj : 1≤j) : PeerLabel h j → Fin (BigN h j)
   | .reverseB i => ⟨posB i.val,by rw [bigSize hj]; unfold posB; have := i.isLt;omega⟩
   | .earlyC i => ⟨posC i.val,by rw [bigSize hj]; unfold posC; have := i.isLt;omega⟩
   | .core i => peerEmbed h j hh hj i

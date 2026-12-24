@@ -19,7 +19,7 @@ lemma peer_restrict_inj {h j : ℕ} (hh : 2≤h) (hj : 1≤j)
   rw [peer_cmp_rigid hh hj p ((peer_packs_iff hh hj p).mp pP),
       peer_cmp_rigid hh hj q ((peer_packs_iff hh hj q).mp qP),eq]
 
-noncomputable def peerRestrictSub {h j : ℕ} (hh : 2≤h) (hj : 1≤j)
+@[expose] noncomputable def peerRestrictSub {h j : ℕ} (hh : 2≤h) (hj : 1≤j)
     (x : {p : Equiv.Perm (Fin (BigN h j)) // Packs (equalWidthPeer h (by omega)) 3 j p}) :
     {p : Equiv.Perm (Fin (SmallN j)) // Packs patternA 2 j p} :=
   ⟨peerRestrict h j hh hj x.val,peer_restrict_packs hh hj x.val x.property⟩

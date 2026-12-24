@@ -5,10 +5,10 @@ public import FiberOrder
 public section
 namespace CoverCutoff
 
-def FiberGap {j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) : Prop :=
+@[expose] def FiberGap {j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) : Prop :=
   smallV (readRank p) 0 < smallU (readRank p) 2
 
-def FiberBefore {h j : ℕ} (p : Equiv.Perm (Fin (BigN h j))) : Prop :=
+@[expose] def FiberBefore {h j : ℕ} (p : Equiv.Perm (Fin (BigN h j))) : Prop :=
   localB (readRank p) (2*h-1) < localC (readRank p) 0
 
 lemma fiberBefore_of_no_gap {h : ℕ} (hh : 2≤h)

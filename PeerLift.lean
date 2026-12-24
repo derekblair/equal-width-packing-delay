@@ -6,9 +6,9 @@ public section
 
 namespace CoverCutoff
 
-def peerOff (h j : ℕ) : ℕ := (h+j-1)+(h-2)
+@[expose] def peerOff (h j : ℕ) : ℕ := (h+j-1)+(h-2)
 
-def peerKey {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (k : ℕ) : ℕ :=
+@[expose] def peerKey {j : ℕ} (h : ℕ) (p : Equiv.Perm (Fin (SmallN j))) (k : ℕ) : ℕ :=
   let i := k/3
   match k%3 with
   | 0 => if i≤j then peerOff h j + smallV (readRank p) i
@@ -69,14 +69,14 @@ lemma peerKey_valid {h j : ℕ} (hh : 2≤h) (hj : 1≤j) (p : Equiv.Perm (Fin (
         show t+h-1-(h-2)=t+1 by omega]
     exact Nat.add_lt_add_left (P.2.2 t ht) _
 
-def peerLex {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) (v : Fin (BigN h j)) : ℕ ×ₗ ℕ :=
+@[expose] def peerLex {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) (v : Fin (BigN h j)) : ℕ ×ₗ ℕ :=
   toLex (peerKey h p v.val,v.val)
 
 lemma peerLex_inj {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) :
     Function.Injective (peerLex (h:=h) p) :=
   fun _ _ h => Fin.ext (congrArg (fun x => (ofLex x).2) h)
 
-noncomputable def peerLift {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) :
+@[expose] noncomputable def peerLift {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) :
     Equiv.Perm (Fin (BigN h j)) := rankKey (peerLex p) (peerLex_inj p)
 
 lemma peerLift_lt {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) {a b : ℕ}

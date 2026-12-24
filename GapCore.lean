@@ -8,8 +8,8 @@ namespace CoverCutoff
 
 variable {h : ℕ} (hh : 2≤h) (p : GapPack h)
 
-def upPosition (i : Fin h) := uPos (i.val+2)
-def downPosition (i : Fin h) := vPos (i.val+1)
+@[expose] def upPosition (i : Fin h) := uPos (i.val+2)
+@[expose] def downPosition (i : Fin h) := vPos (i.val+1)
 
 include hh in
 lemma upRange (i : Fin h) :
@@ -45,10 +45,10 @@ lemma downRange (i : Fin h) :
     smallV (readRank p.val.val) (i.val+1)<2*h+3
   omega
 
-def coreUp (i : Fin h) : Fin (2*h) :=
+@[expose] def coreUp (i : Fin h) : Fin (2*h) :=
   ⟨readRank p.val.val (upPosition i)-3,by have t := upRange hh p i; omega⟩
 
-def coreDown (i : Fin h) : Fin (2*h) :=
+@[expose] def coreDown (i : Fin h) : Fin (2*h) :=
   ⟨readRank p.val.val (downPosition i)-3,by have t := downRange hh p i; omega⟩
 
 lemma coreUp_strict : StrictMono (coreUp hh p) := by

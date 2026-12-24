@@ -8,23 +8,23 @@ public section
 
 namespace CoverCutoff
 
-def nVerts (k step j : ℕ) : ℕ := k+(j-1)*step
+@[expose] def nVerts (k step j : ℕ) : ℕ := k+(j-1)*step
 
-def window {k step j : ℕ} (t : Fin j) (i : Fin k) : Fin (nVerts k step j) :=
+@[expose] def window {k step j : ℕ} (t : Fin j) (i : Fin k) : Fin (nVerts k step j) :=
   ⟨t.val*step+i.val,by
     have ht : t.val≤j-1 := by omega
     have hm := Nat.mul_le_mul_right step ht
     unfold nVerts
     omega⟩
 
-def Packs {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ)
+@[expose] def Packs {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ)
     (r : Equiv.Perm (Fin (nVerts k step j))) : Prop :=
   ∀ t : Fin j, ∀ a b : Fin k, (r (window t a)<r (window t b) ↔ p a<p b)
 
-noncomputable def packCount {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ) : ℕ :=
+@[expose] noncomputable def packCount {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ) : ℕ :=
   Nat.card {r : Equiv.Perm (Fin (nVerts k step j)) // Packs p step j r}
 
-def Admissible {k : ℕ} (p : Equiv.Perm (Fin k)) (d : ℕ) : Prop :=
+@[expose] def Admissible {k : ℕ} (p : Equiv.Perm (Fin k)) (d : ℕ) : Prop :=
   ∀ a b : Fin (k-d),
     p (Fin.castLE (Nat.sub_le _ _) a) < p (Fin.castLE (Nat.sub_le _ _) b) ↔
     p ⟨d+a.val,by have := a.isLt; omega⟩ < p ⟨d+b.val,by have := b.isLt; omega⟩

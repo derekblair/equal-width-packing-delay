@@ -9,7 +9,7 @@ public section
 
 namespace CoverCutoff
 
-def RankOK {n : ℕ} (E : Fin n→Fin n→Bool) (p : Equiv.Perm (Fin n)) : Prop :=
+@[expose] def RankOK {n : ℕ} (E : Fin n→Fin n→Bool) (p : Equiv.Perm (Fin n)) : Prop :=
   ∀ a b, E a b = true → p a < p b
 
 lemma good_order_iff {n : ℕ} (E : Fin n→Fin n→Bool) (hir : ∀ a, E a a=false)
@@ -35,7 +35,7 @@ lemma perm_finRange_of_equiv {n : ℕ} (p : Equiv.Perm (Fin n)) :
   intro x
   simp [List.mem_ofFn,p.surjective x]
 
-def enumOrders {n : ℕ} (E : Fin n→Fin n→Bool) : List (List (Fin n)) :=
+@[expose] def enumOrders {n : ℕ} (E : Fin n→Fin n→Bool) : List (List (Fin n)) :=
   search E n (List.finRange n)
 
 lemma enum_mem {n : ℕ} (E : Fin n→Fin n→Bool) (l : List (Fin n)) :
@@ -45,7 +45,7 @@ lemma enum_mem {n : ℕ} (E : Fin n→Fin n→Bool) (l : List (Fin n)) :
 lemma enum_nodup {n : ℕ} (E : Fin n→Fin n→Bool) : (enumOrders E).Nodup :=
   search_nodup E _ _ (List.nodup_finRange _)
 
-def enumMap {n : ℕ} (E : Fin n→Fin n→Bool) (hir : ∀ a, E a a=false) :
+@[expose] def enumMap {n : ℕ} (E : Fin n→Fin n→Bool) (hir : ∀ a, E a a=false) :
     {r : Equiv.Perm (Fin n) // RankOK E r} → {l // l ∈ enumOrders E} :=
   fun r => ⟨List.ofFn r.1.symm,(enum_mem E _).mpr
     ⟨perm_finRange_of_equiv r.1.symm,(good_order_iff E hir r.1).mpr r.2⟩⟩
@@ -82,7 +82,7 @@ theorem rank_count {n : ℕ} (E : Fin n→Fin n→Bool) (hir : ∀ a, E a a=fals
   rw [Nat.card_congr (Equiv.ofBijective (enumMap E hir) (enum_bijective E hir))]
   exact Nat.card_congr ((enum_nodup E).getEquiv (enumOrders E)).symm |>.trans (Nat.card_fin _)
 
-def countSearch {α : Type} [DecidableEq α] (E : α→α→Bool) : ℕ → List α → ℕ
+@[expose] def countSearch {α : Type} [DecidableEq α] (E : α→α→Bool) : ℕ → List α → ℕ
   | 0, left => if left.isEmpty then 1 else 0
   | k+1, left =>
       ((left.filter (minimal E left)).map (fun x => countSearch E k (left.erase x))).sum

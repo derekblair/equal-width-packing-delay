@@ -6,7 +6,7 @@ public section
 
 namespace CoverCutoff
 
-def GlobalRows {α : Type} [LT α] (r : ℕ→α) (h j : ℕ) : Prop :=
+@[expose] def GlobalRows {α : Type} [LT α] (r : ℕ→α) (h j : ℕ) : Prop :=
   Ascending (localA r) 0 (h+j) ∧
   Ascending (localB r) 0 (h+j-1) ∧
   Ascending (localC r) 0 (h+j-1) ∧
@@ -45,7 +45,7 @@ lemma local_of_global {α : Type} [LT α] {r : ℕ→α} {h j t : ℕ}
    fun i _ hi => hG.2.2.1 i (by omega) (by omega),
    hG.2.2.2 t ht⟩
 
-def readRank {n : ℕ} (p : Equiv.Perm (Fin n)) (i : ℕ) : ℕ :=
+@[expose] def readRank {n : ℕ} (p : Equiv.Perm (Fin n)) (i : ℕ) : ℕ :=
   if hi : i<n then (p ⟨i,hi⟩).val else 0
 
 lemma readRank_fin {n : ℕ} (p : Equiv.Perm (Fin n)) (i : Fin n) :

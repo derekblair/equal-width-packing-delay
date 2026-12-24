@@ -6,12 +6,12 @@ public import Examples
 public section
 
 namespace CoverCutoff
-def uPos (i : ℕ) := 2*i
-def vPos (i : ℕ) := 2*i+1
-def smallU {α : Type} (f : ℕ→α) (i : ℕ) := f (uPos i)
-def smallV {α : Type} (f : ℕ→α) (i : ℕ) := f (vPos i)
+@[expose] def uPos (i : ℕ) := 2*i
+@[expose] def vPos (i : ℕ) := 2*i+1
+@[expose] def smallU {α : Type} (f : ℕ→α) (i : ℕ) := f (uPos i)
+@[expose] def smallV {α : Type} (f : ℕ→α) (i : ℕ) := f (vPos i)
 
-def CatalanRows {α : Type} [LT α] (r : ℕ→α) (j : ℕ) : Prop :=
+@[expose] def CatalanRows {α : Type} [LT α] (r : ℕ→α) (j : ℕ) : Prop :=
   Ascending (smallU r) 0 (j+1) ∧
   Ascending (smallV r) 0 (j+1) ∧
   ∀ t, t < j → smallU r (t+1) < smallV r t

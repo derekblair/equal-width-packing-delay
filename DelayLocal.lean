@@ -5,11 +5,11 @@ public import DelayPattern
 public section
 
 namespace CoverCutoff
-def posA (i : ℕ) : ℕ := 3*i
-def posB (i : ℕ) : ℕ := 3*i+1
-def posC (i : ℕ) : ℕ := 3*i+2
+@[expose] def posA (i : ℕ) : ℕ := 3*i
+@[expose] def posB (i : ℕ) : ℕ := 3*i+1
+@[expose] def posC (i : ℕ) : ℕ := 3*i+2
 
-def invRank (h r : ℕ) : ℕ :=
+@[expose] def invRank (h r : ℕ) : ℕ :=
   if r<h-1 then posB r
   else if r=h-1 then posA 0
   else if r=h then posB (h-1)
@@ -40,14 +40,14 @@ lemma delayed_inv_val {h : ℕ} (hh : 2≤h) (i : Fin (3*h+1)) :
   have hf := (delayed h hh).symm_apply_eq.mpr he.symm
   exact congrArg Fin.val hf
 
-def Ascending {α : Type} [LT α] (f : ℕ→α) (base len : ℕ) : Prop :=
+@[expose] def Ascending {α : Type} [LT α] (f : ℕ→α) (base len : ℕ) : Prop :=
   ∀ i : ℕ, base ≤ i → i + 1 < base + len → f i < f (i + 1)
 
-def localA {α : Type} (r : ℕ→α) (i : ℕ) := r (posA i)
-def localB {α : Type} (r : ℕ→α) (i : ℕ) := r (posB i)
-def localC {α : Type} (r : ℕ→α) (i : ℕ) := r (posC i)
+@[expose] def localA {α : Type} (r : ℕ→α) (i : ℕ) := r (posA i)
+@[expose] def localB {α : Type} (r : ℕ→α) (i : ℕ) := r (posB i)
+@[expose] def localC {α : Type} (r : ℕ→α) (i : ℕ) := r (posC i)
 
-def LocalRows {α : Type} [LT α] (r : ℕ→α) (h t : ℕ) : Prop :=
+@[expose] def LocalRows {α : Type} [LT α] (r : ℕ→α) (h t : ℕ) : Prop :=
   Ascending (localA r) t (h+1) ∧
   Ascending (localB r) t h ∧
   Ascending (localC r) t h ∧

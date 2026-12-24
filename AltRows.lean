@@ -6,7 +6,7 @@ public section
 
 namespace CoverCutoff
 
-def AltRows {α : Type} [LT α] (r : ℕ→α) (h j : ℕ) : Prop :=
+@[expose] def AltRows {α : Type} [LT α] (r : ℕ→α) (h j : ℕ) : Prop :=
   Ascending (localA r) 0 (h+j) ∧
   Ascending (localC r) 0 (h+j-1) ∧
   Ascending (localB r) 0 (h-1) ∧
