@@ -39,7 +39,7 @@ sources:
     authors:
       - "Derek Blair"
     type: "original-proof"
-    relationship: "formalizes"
+    relationship: "other"
     note: >-
       First presented in derekblair/math-proofs PR #52 (merged 2026-11-25
       as 98bc251740a3194ff742206feadc1e90fe4d1c6c), building on PR #51.
