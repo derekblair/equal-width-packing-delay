@@ -28,7 +28,7 @@ sources:
     id: "arXiv:2610.29846v1"
     type: "article"
     location: "Section 7, item 8"
-    relationship: "adapts"
+    relationship: "background"
     note: >-
       The equal-width exact-delay refinement formalized here strengthens the
       earlier length-independent counterexample; no earlier statement of this
