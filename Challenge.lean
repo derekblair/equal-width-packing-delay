@@ -8,20 +8,25 @@ public section
 
 namespace CoverCutoff
 
-@[expose] /-- Number of vertices in j windows of length k stepped by step. -/
+/-- Number of vertices in j windows of length k stepped by step. -/
+@[expose]
 def nVerts (k step j : ℕ) : ℕ := sorry
 
-@[expose] /-- Position i of window t in the union of j windows. -/
+/-- Position i of window t in the union of j windows. -/
+@[expose]
 def window {k step j : ℕ} (t : Fin j) (i : Fin k) : Fin (nVerts k step j) := sorry
 
-@[expose] /-- r packs pattern p: every window of r is order-isomorphic to p. -/
+/-- r packs pattern p: every window of r is order-isomorphic to p. -/
+@[expose]
 def Packs {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ)
     (r : Equiv.Perm (Fin (nVerts k step j))) : Prop := sorry
 
-@[expose] /-- Number of packings of p at the given step and occurrence count. -/
+/-- Number of packings of p at the given step and occurrence count. -/
+@[expose]
 noncomputable def packCount {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ) : ℕ := sorry
 
-@[expose] /-- p is admissible at overlap shift d: its first and last k-d positions induce the same relative order. -/
+/-- p is admissible at overlap shift d: its first and last k-d positions induce the same relative order. -/
+@[expose]
 def Admissible {k : ℕ} (p : Equiv.Perm (Fin k)) (d : ℕ) : Prop := sorry
 
 /-- Exact delay for equal-width permutation packings: for h ≥ 2 there are
