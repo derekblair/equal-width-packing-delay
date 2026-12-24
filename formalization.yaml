@@ -46,6 +46,7 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/derekblair/math-proofs"
+    relationship: "original development"
     note: "Original development (PRs #51 and #52); this repository is the Palomar submission snapshot of the PR #52 result, ported to the Lean module system."
 
 classification:
