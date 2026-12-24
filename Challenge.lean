@@ -8,26 +8,21 @@ public section
 
 namespace CoverCutoff
 
-@[expose] def nVerts (k step j : ℕ) : ℕ := k+(j-1)*step
+@[expose] /-- Number of vertices in j windows of length k stepped by step. -/
+def nVerts (k step j : ℕ) : ℕ := sorry
 
-@[expose] def window {k step j : ℕ} (t : Fin j) (i : Fin k) : Fin (nVerts k step j) :=
-  ⟨t.val*step+i.val,by
-    have ht : t.val≤j-1 := by omega
-    have hm := Nat.mul_le_mul_right step ht
-    unfold nVerts
-    omega⟩
+@[expose] /-- Position i of window t in the union of j windows. -/
+def window {k step j : ℕ} (t : Fin j) (i : Fin k) : Fin (nVerts k step j) := sorry
 
-@[expose] def Packs {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ)
-    (r : Equiv.Perm (Fin (nVerts k step j))) : Prop :=
-  ∀ t : Fin j, ∀ a b : Fin k, (r (window t a)<r (window t b) ↔ p a<p b)
+@[expose] /-- r packs pattern p: every window of r is order-isomorphic to p. -/
+def Packs {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ)
+    (r : Equiv.Perm (Fin (nVerts k step j))) : Prop := sorry
 
-@[expose] noncomputable def packCount {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ) : ℕ :=
-  Nat.card {r : Equiv.Perm (Fin (nVerts k step j)) // Packs p step j r}
+@[expose] /-- Number of packings of p at the given step and occurrence count. -/
+noncomputable def packCount {k : ℕ} (p : Equiv.Perm (Fin k)) (step j : ℕ) : ℕ := sorry
 
-@[expose] def Admissible {k : ℕ} (p : Equiv.Perm (Fin k)) (d : ℕ) : Prop :=
-  ∀ a b : Fin (k-d),
-    p (Fin.castLE (Nat.sub_le _ _) a) < p (Fin.castLE (Nat.sub_le _ _) b) ↔
-    p ⟨d+a.val,by have := a.isLt; omega⟩ < p ⟨d+b.val,by have := b.isLt; omega⟩
+@[expose] /-- p is admissible at overlap shift d: its first and last k-d positions induce the same relative order. -/
+def Admissible {k : ℕ} (p : Equiv.Perm (Fin k)) (d : ℕ) : Prop := sorry
 
 /-- Exact delay for equal-width permutation packings: for h ≥ 2 there are
 admissible patterns of length 3h+1 and overlap 3h-2 whose packing counts

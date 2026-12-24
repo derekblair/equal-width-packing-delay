@@ -6,6 +6,16 @@
     "CoverCutoff.equal_length_delay",
     "CoverCutoff.width_cutoff_lower"
   ],
-  "definition_names": [],
-  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  "definition_names": [
+    "CoverCutoff.nVerts",
+    "CoverCutoff.window",
+    "CoverCutoff.Packs",
+    "CoverCutoff.packCount",
+    "CoverCutoff.Admissible"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
