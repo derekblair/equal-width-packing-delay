@@ -3,6 +3,8 @@ module
 public import Counts
 public import Mathlib.Data.Fin.Tuple.Basic
 
+public section
+
 namespace CoverCutoff
 
 def nVerts (k step j : ℕ) : ℕ := k+(j-1)*step

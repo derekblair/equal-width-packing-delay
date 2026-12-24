@@ -2,6 +2,8 @@ module
 
 public import DelayWindow
 
+public section
+
 namespace CoverCutoff
 
 def GlobalRows {α : Type} [LT α] (r : ℕ→α) (h j : ℕ) : Prop :=

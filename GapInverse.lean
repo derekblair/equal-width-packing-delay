@@ -2,6 +2,8 @@ module
 
 public import GapBallot
 
+public section
+
 namespace CoverCutoff
 open Finset FussCover
 

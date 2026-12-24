@@ -2,6 +2,8 @@ module
 
 public import DelayRestrict
 
+public section
+
 namespace CoverCutoff
 
 def AltRows {α : Type} [LT α] (r : ℕ→α) (h j : ℕ) : Prop :=

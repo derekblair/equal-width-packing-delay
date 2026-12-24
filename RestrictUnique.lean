@@ -1,6 +1,8 @@
 module
 
 public import FixedOrder
+
+public section
 namespace CoverCutoff
 
 lemma reverse_comparison (x y z w : ℕ) (h : x<y ↔ z<w)

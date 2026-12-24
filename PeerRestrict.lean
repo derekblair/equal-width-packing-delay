@@ -2,6 +2,8 @@ module
 
 public import PeerWindow
 
+public section
+
 namespace CoverCutoff
 
 def peerIndex (h i : ℕ) : ℕ :=

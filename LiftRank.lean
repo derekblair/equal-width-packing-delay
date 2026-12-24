@@ -3,6 +3,8 @@ module
 public import LiftValid
 public import Mathlib.Data.Prod.Lex
 
+public section
+
 namespace CoverCutoff
 
 def lexKey {h j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool)

@@ -2,6 +2,8 @@ module
 
 public import GapEndpoints
 public import CoreBallot
+
+public section
 namespace CoverCutoff
 
 variable {h : ℕ} (hh : 2≤h) (p : GapPack h)

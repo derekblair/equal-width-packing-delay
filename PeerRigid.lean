@@ -2,6 +2,8 @@ module
 
 public import PeerRetract
 
+public section
+
 namespace CoverCutoff
 
 lemma asc_le {f : ℕ→ℕ} {m a b : ℕ} (A : Ascending f 0 m)

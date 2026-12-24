@@ -2,6 +2,8 @@ module
 
 public import AltRows
 
+public section
+
 namespace CoverCutoff
 
 def liftBase (h j : ℕ) := 3*(h+j)+3

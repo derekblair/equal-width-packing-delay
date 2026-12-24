@@ -5,6 +5,8 @@ public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.List.FinRange
 public import Mathlib.Data.Fintype.Card
 
+public section
+
 namespace CoverCutoff
 
 def RankOK {n : ℕ} (E : Fin n→Fin n→Bool) (p : Equiv.Perm (Fin n)) : Prop :=

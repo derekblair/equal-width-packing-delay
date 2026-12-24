@@ -6,6 +6,8 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.SetTheory.Cardinal.Finite
 
+public section
+
 namespace FussCover
 open DyckStep
 

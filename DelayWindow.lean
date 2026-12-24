@@ -2,6 +2,8 @@ module
 
 public import DelayLocal
 
+public section
+
 namespace CoverCutoff
 
 def FitsNat {α : Type} [LT α] (r : ℕ→α) (h t : ℕ) : Prop :=

@@ -2,6 +2,8 @@ module
 
 public import PeerRestrict
 
+public section
+
 namespace CoverCutoff
 
 def peerOff (h j : ℕ) : ℕ := (h+j-1)+(h-2)

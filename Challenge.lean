@@ -4,6 +4,8 @@ public import Mathlib.Combinatorics.Enumerative.DyckWord
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Tactic
 
+public section
+
 namespace CoverCutoff
 
 def nVerts (k step j : ℕ) : ℕ := k+(j-1)*step

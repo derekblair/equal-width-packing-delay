@@ -2,6 +2,8 @@ module
 
 public import RestrictUnique
 public import DelayStrict
+
+public section
 namespace CoverCutoff
 
 lemma admissible_from_two {K d : ℕ} (hd:d<K) (p : Equiv.Perm (Fin K))

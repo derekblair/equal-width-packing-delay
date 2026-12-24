@@ -1,6 +1,8 @@
 module
 
 public import RestrictUnique
+
+public section
 namespace CoverCutoff
 
 lemma ordinaryBC {r : ℕ→ℕ} {h j b c : ℕ} (hh:2≤h) (hj:1≤j) (hJ:j=h+1)

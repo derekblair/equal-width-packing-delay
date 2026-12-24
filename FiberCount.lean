@@ -1,6 +1,8 @@
 module
 
 public import FiberBounds
+
+public section
 namespace CoverCutoff
 
 abbrev SmallPack (h : ℕ) := {p : Equiv.Perm (Fin (SmallN (h+1))) // Packs patternA 2 (h+1) p}

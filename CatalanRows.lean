@@ -3,6 +3,8 @@ module
 public import DelayGlobal
 public import Examples
 
+public section
+
 namespace CoverCutoff
 def uPos (i : ℕ) := 2*i
 def vPos (i : ℕ) := 2*i+1

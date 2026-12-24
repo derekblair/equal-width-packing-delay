@@ -2,6 +2,8 @@ module
 
 public import LiftRank
 
+public section
+
 namespace CoverCutoff
 
 lemma kept_key {h j : ℕ} (hj : 1≤j) (p : Equiv.Perm (Fin (SmallN j))) (flip : Bool)

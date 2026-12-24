@@ -1,6 +1,8 @@
 module
 
 public import GapCore
+
+public section
 namespace CoverCutoff
 open Finset FussCover
 

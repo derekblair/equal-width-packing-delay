@@ -3,6 +3,8 @@ module
 public import Pack
 public import Mathlib.Data.Fintype.EquivFin
 
+public section
+
 namespace CoverCutoff
 
 /-- Three residue columns, with a single late B entry between the first two A entries. -/

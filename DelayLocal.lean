@@ -2,6 +2,8 @@ module
 
 public import DelayPattern
 
+public section
+
 namespace CoverCutoff
 def posA (i : ℕ) : ℕ := 3*i
 def posB (i : ℕ) : ℕ := 3*i+1

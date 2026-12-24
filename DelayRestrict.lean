@@ -3,6 +3,8 @@ module
 public import CatalanRows
 public import OrderKey
 
+public section
+
 namespace CoverCutoff
 
 abbrev SmallN (j : ℕ) := nVerts 4 2 j

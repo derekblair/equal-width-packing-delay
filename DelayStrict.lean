@@ -1,6 +1,8 @@
 module
 
 public import LiftRetract
+
+public section
 namespace CoverCutoff
 
 def witnessKey (j v : ℕ) : ℕ :=

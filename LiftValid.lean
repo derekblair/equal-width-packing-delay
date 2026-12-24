@@ -2,6 +2,8 @@ module
 
 public import LiftKeys
 
+public section
+
 namespace CoverCutoff
 
 lemma keyA_asc {h j : ℕ} (hh : 2≤h) (hj : 1≤j) (p : Equiv.Perm (Fin (SmallN j)))

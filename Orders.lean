@@ -4,6 +4,8 @@ public import Mathlib.Tactic
 public import Mathlib.Data.List.NodupEquivFin
 public import Mathlib.Data.List.Nodup
 
+public section
+
 namespace CoverCutoff
 
 variable {α : Type} [DecidableEq α]

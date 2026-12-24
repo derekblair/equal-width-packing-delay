@@ -1,6 +1,8 @@
 module
 
 public import FiberOrder
+
+public section
 namespace CoverCutoff
 
 def FiberGap {j : ℕ} (p : Equiv.Perm (Fin (SmallN j))) : Prop :=

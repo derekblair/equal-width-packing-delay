@@ -1,6 +1,8 @@
 module
 
 public import LiftRetract
+
+public section
 namespace CoverCutoff
 
 lemma asc_iff {f : ℕ→ℕ} {n i k : ℕ} (H : Ascending f 0 n) (hi : i<n) (hk : k<n) :

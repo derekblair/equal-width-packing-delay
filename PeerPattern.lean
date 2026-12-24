@@ -2,6 +2,8 @@ module
 
 public import ArbitraryCutoff
 
+public section
+
 namespace CoverCutoff
 
 /-- Same width and step as delayed; the middle positions run in reverse

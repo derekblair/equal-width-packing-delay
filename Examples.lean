@@ -2,6 +2,8 @@ module
 
 public import Pack
 
+public section
+
 namespace CoverCutoff
 
 def fastEdge {n : ℕ} (preds : List (List ℕ)) (a b : Fin n) : Bool :=

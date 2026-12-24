@@ -1,6 +1,8 @@
 module
 
 public import GapEquiv
+
+public section
 namespace CoverCutoff
 
 /-- At the first distinction the larger packing count exceeds the smaller by

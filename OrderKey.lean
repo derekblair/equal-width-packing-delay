@@ -3,6 +3,8 @@ module
 public import Mathlib.Data.Fintype.Sort
 public import Mathlib.Data.Fin.Tuple.Basic
 
+public section
+
 namespace CoverCutoff
 
 open Finset

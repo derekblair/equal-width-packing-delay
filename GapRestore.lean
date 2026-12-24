@@ -2,6 +2,8 @@ module
 
 public import GapInverse
 
+public section
+
 namespace CoverCutoff
 open Finset FussCover
 variable {h : ℕ} (S : BallotSet h)

@@ -1,6 +1,8 @@
 module
 
 public import DyckSets
+
+public section
 namespace FussCover
 open Finset
 

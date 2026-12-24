@@ -3,6 +3,8 @@ module
 public import GapRestore
 public import EqualWidthAnswer
 
+public section
+
 namespace CoverCutoff
 open Finset FussCover
 

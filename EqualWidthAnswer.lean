@@ -2,6 +2,8 @@ module
 
 public import PeerRigid
 
+public section
+
 namespace CoverCutoff
 
 lemma peer_restrict_inj {h j : ℕ} (hh : 2≤h) (hj : 1≤j)

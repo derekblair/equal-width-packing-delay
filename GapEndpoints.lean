@@ -1,6 +1,8 @@
 module
 
 public import FiberCount
+
+public section
 namespace CoverCutoff
 
 variable {h : ℕ}

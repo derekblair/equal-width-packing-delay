@@ -2,6 +2,8 @@ module
 
 public import PeerRows
 
+public section
+
 namespace CoverCutoff
 
 def PeerFits (r : ℕ→ℕ) (h t : ℕ) : Prop :=

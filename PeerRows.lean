@@ -2,6 +2,8 @@ module
 
 public import PeerPattern
 
+public section
+
 namespace CoverCutoff
 
 def Descending (f : ℕ→ℕ) (a n : ℕ) :=
