@@ -15,5 +15,5 @@ of Blitvić–Kammoun–Steingrímsson ([arXiv:2610.29846v1](https://arxiv.org/a
 It does not answer whether a cutoff depending on the pattern length exists.
 
 Originally developed in [derekblair/math-proofs](https://github.com/derekblair/math-proofs)
-PRs #51 and #52. `src/Challenge.lean` states the claim; `src/Solution.lean`
+PRs #51 and #52. `Challenge.lean` states the claim; `Solution.lean`
 imports the proof. Build with `lake build`.

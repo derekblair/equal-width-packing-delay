@@ -64,17 +64,17 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: "CoverCutoff.equal_width_exact_delay"
-      file: "src/ExactEqualWidth.lean"
+      file: "ExactEqualWidth.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "CoverCutoff.equal_length_delay"
-      file: "src/EqualWidthAnswer.lean"
+      file: "EqualWidthAnswer.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "CoverCutoff.width_cutoff_lower"
-      file: "src/EqualWidthAnswer.lean"
+      file: "EqualWidthAnswer.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
