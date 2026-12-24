@@ -10,4 +10,4 @@ require mathlib from git
 
 @[default_target]
 lean_lib Solution where
-  globs := #[.submodules `Solution, .submodules `Challenge]
+  roots := #[`Solution, `Challenge]
