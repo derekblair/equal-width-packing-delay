@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact delay for equal-width permutation packings"
+  description: >-
+    For each integer h >= 2, two admissible permutation patterns of length
+    3h+1 with overlap 3h-2 have prescribed consecutive-window packing counts
+    agreeing at every positive number of occurrences through h, while at
+    h+1 occurrences the larger count exceeds the smaller by exactly the h-th
+    Catalan number. Consequently any equality-testing cutoff for this length
+    and overlap is at least h+1. This strengthens the length-independent
+    counterexample to Section 7 item 8 of Blitvic-Kammoun-Steingrimsson
+    (arXiv:2610.29846v1); it does not resolve whether a cutoff depending on
+    the pattern length exists.
+  authors:
+    - "Derek Blair"
+  responsible_maintainers:
+    - "Derek Blair"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Blitvic, Kammoun, Steingrimsson, Section 7 item 8 (permutation packing cutoff question)"
+    authors:
+      - "Natasha Blitvic"
+      - "Mohammed Slim Kammoun"
+      - "Einar Steingrimsson"
+    id: "arXiv:2610.29846v1"
+    type: "article"
+    location: "Section 7, item 8"
+    relationship: "adapts"
+    note: >-
+      The equal-width exact-delay refinement formalized here strengthens the
+      earlier length-independent counterexample; no earlier statement of this
+      exact refinement was located in the original paper, Part II, or the
+      sources checked at the time. That is not an exhaustive priority claim.
+    author_endorsement: "not-contacted"
+  - title: "Exact equal-width packing delay (this result)"
+    authors:
+      - "Derek Blair"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: >-
+      First presented in derekblair/math-proofs PR #52 (merged 2026-11-25
+      as 98bc251740a3194ff742206feadc1e90fe4d1c6c), building on PR #51.
+
+related_formalizations:
+  - id: "https://github.com/derekblair/math-proofs"
+    note: "Original development (PRs #51 and #52); this repository is the Palomar submission snapshot of the PR #52 result, ported to the Lean module system."
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05A15"]
+
+status:
+  scope: >-
+    Complete formalization of the three stated theorems:
+    CoverCutoff.equal_width_exact_delay (exact Catalan difference),
+    CoverCutoff.equal_length_delay (strict inequality form), and
+    CoverCutoff.width_cutoff_lower (cutoff at least h+1). The question of a
+    pattern-length-dependent cutoff is not resolved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "CoverCutoff.equal_width_exact_delay"
+      file: "src/ExactEqualWidth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "CoverCutoff.equal_length_delay"
+      file: "src/EqualWidthAnswer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "CoverCutoff.width_cutoff_lower"
+      file: "src/EqualWidthAnswer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: ""
+      tool_setup: >-
+        Proof authored by an AI agent ("Brian", one of Derek Blair's agent
+        workers) in derekblair/math-proofs PR #52, merged 2026-11-25. The
+        exact model, framework version, wall time, and spend for that phase
+        were not recorded in repository metadata and are not claimed here.
+        Supplementary Python enumeration checks (peer_catalan_check.py in the
+        original repository) are not part of the Lean proof.
+      cost:
+        wall_time: "not recorded"
+        spend_usd: "not recorded"
+    - method: "agent"
+      models: []
+      framework: ""
+      tool_setup: >-
+        Palomar packaging (Challenge module, comparator configuration, this
+        metadata, module-system port of the 40 solution modules, and
+        submission) performed by Derek Blair's agent Bossman in December
+        2026, without modifying proof statements or proof arguments beyond
+        module headers and public imports.
+      cost:
+        wall_time: "single packaging session"
+        spend_usd: "subscription-based"
+  spend_usd: "subscription-based"
+  notes: >-
+    Human direction: Derek Blair commissioned the programme, reviewed and
+    merged PR #52, and directed the Palomar submission. Crossed agent review
+    on 2026-11-25 passed statement, axiom, and kernel-replay checks.
+
+fidelity:
+  divergences: >-
+    Admissible and packCount are formalized directly from the window-order
+    definitions: Admissible p d says the first k-d and last k-d positions of
+    pattern p induce the same relative order; packCount p step j counts
+    linear extensions (permutations) of j consecutive windows of length k
+    stepped by step, each window order-isomorphic to p. The step-3,
+    length-(3h+1) case is overlap 3h-2.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Crossed review 2026-11-25: statement audit, axiom audit, lexical
+    sorry/native_decide scan, and leanchecker kernel replay of all 40
+    modules passed under the original pin. No human peer review is claimed.
+
+alignment:
+  namespace: "CoverCutoff"
+  statements:
+    - source: "Exact Catalan delay at h+1 occurrences, equal length and overlap"
+      lean: "CoverCutoff.equal_width_exact_delay"
+      module: "ExactEqualWidth"
+      status: "proved"
+    - source: "Strict delay form"
+      lean: "CoverCutoff.equal_length_delay"
+      module: "EqualWidthAnswer"
+      status: "proved"
+    - source: "Equality-testing cutoff at least h+1"
+      lean: "CoverCutoff.width_cutoff_lower"
+      module: "EqualWidthAnswer"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4.35.0, Mathlib, and Lake. Problem formulation due to
+  Natasha Blitvic, Mohammed Slim Kammoun, and Einar Steingrimsson
+  (arXiv:2610.29846v1).

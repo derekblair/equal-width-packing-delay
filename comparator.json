@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CoverCutoff.equal_width_exact_delay",
+    "CoverCutoff.equal_length_delay",
+    "CoverCutoff.width_cutoff_lower"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
